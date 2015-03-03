@@ -32,3 +32,12 @@ Configuration consists of setting up the necessary pieces in your Community site
   -**Allowed Authorization Grants: If you are going to not use your own user base, then you only need the *Authorization Code* grant.  If you plan on using your own users then you need both the *Authorization Code* and *Client Credentials* grant.  Select *Trusted Client* if you wish to suppress the community asking for permissions as part of the OAuth flow.  This is recommended if you are using your own user base or if the application being used is trustworthy.
 3. Click Save.
 4. On the list screen locate the client you added and click the client credentials button.  Record the client Id and client secret for later.  You can also return to this screen at any time.
+
+####Preparing for Single Sign On
+If you do not intend to use SSO or are using community as the user base then you can skip this section.
+>*NOTE: SSO uses cookies, therefore your web application and your community site must exist on the same domain.
+
+1.  Navigate to /controlpanel/membership/Options/SecurityOptions.aspx in your Community control panel.
+2.  Under User Synchronization, set *Enable User Synchronization* to 'Yes'.
+3.  Enter your domain in the *Cookie Domain* field.  If you are using a subdomain to separate your site and the community enter *.yourdomain.com.
+4.  For *Cookie Domain* change the name to a name of your choice.  This is recommended for security reasons.  Record this name for use later.
