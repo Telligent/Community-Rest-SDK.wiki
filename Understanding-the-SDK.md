@@ -1,4 +1,3 @@
-#Understanding the SDK
 The SDK is a tool that allows external .NET sites to interact with Community at the REST API level easier by providing a C# based API that makes interaction with REST easier while providing some other functionality that can be valuable in any integration.  
 
 ##Features
