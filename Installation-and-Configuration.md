@@ -29,7 +29,7 @@ Configuration consists of setting up the necessary pieces in your Community site
   - **Main Url**: This is your applications Url such as http://mysite.com
   - **CallbackUrl**: This is the fully qualified path to the oauth.ashx file installed in the project.  It should be in the root of your website.  e.g. http://mysite.com/oauth.ashx
   - **Client Type**: This should be set to 'Confidential' because you are storing the secret on the web server.
-  -**Allowed Authorization Grants: If you are going to not use your own user base, then you only need the *Authorization Code* grant.  If you plan on using your own users then you need both the *Authorization Code* and *Client Credentials* grant.  Select *Trusted Client* if you wish to suppress the community asking for permissions as part of the OAuth flow.  This is recommended if you are using your own user base or if the application being used is trustworthy.
+  - **Allowed Authorization Grants: If you are going to not use your own user base, then you only need the *Authorization Code* grant.  If you plan on using your own users then you need both the *Authorization Code* and *Client Credentials* grant.  Select *Trusted Client* if you wish to suppress the community asking for permissions as part of the OAuth flow.  This is recommended if you are using your own user base or if the application being used is trustworthy.
 3. Click Save.
 4. On the list screen locate the client you added and click the client credentials button.  Record the client Id and client secret for later.  You can also return to this screen at any time.
 
@@ -41,3 +41,29 @@ If you do not intend to use SSO or are using community as the user base then you
 2.  Under User Synchronization, set *Enable User Synchronization* to 'Yes'.
 3.  Enter your domain in the *Cookie Domain* field.  If you are using a subdomain to separate your site and the community enter *.yourdomain.com.
 4.  For *Cookie Domain* change the name to a name of your choice.  This is recommended for security reasons.  Record this name for use later.
+
+###Setting up the SDK
+The rest of the steps will be done against the *communityServer_SDK.config* which was installed to the root of your project.
+
+>NOTE: This file will more than likely contain settings specific to an environment such as production and development.  It is recommended that you keep a copy of the file per environment that you rename locally and then rename back when deployed.  There are many ways of doing this that are beyond the scope of this article. Consider yourself warned! :)
+
+The easiest way to know how to configure this is to understand the file itself.  The is a proprietary configuration file that is read directly by the SDK.  This method limits potential conflicts with other types of configuration.  It has a specific structure organized by function.  To know what you need to fill out, lets examine the file itself.
+
+```xml
+<communityServerHosts>
+  <host name="default" communityServerUrl="[Your Community Url">
+    <oauth clientId="[Enter Oauth Client Id From Community]" 
+           clientSecret="[Enter Oauth Client Secret From Community]" 
+           callbackUrl="~/oauth.ashx" 
+           cookieName="evoUser"
+           defaultLanguage="en-US"
+           anonymousUsername="Anonymous">
+      <localAuthentication enabled ="false" membershipAdministrationUsername="admin" userResolver="">
+        <sso enabled="false" synchronizationCookieName="EvolutionSync" />
+      </localAuthentication>
+    </oauth>
+  </host>
+</communityServerHosts>
+```
+
+
