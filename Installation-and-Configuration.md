@@ -45,7 +45,7 @@ If you do not intend to use SSO or are using community as the user base then you
 ###Setting up the SDK
 The rest of the steps will be done against the *communityServer_SDK.config* which was installed to the root of your project.
 
->NOTE: This file will more than likely contain settings specific to an environment such as production and development.  It is recommended that you keep a copy of the file per environment that you rename locally and then rename back when deployed.  There are many ways of doing this that are beyond the scope of this article. Consider yourself warned! :)
+>NOTE: This file will more than likely contain settings specific to an environment such as production and development.  It is recommended that you keep a copy of the file per environment and that you rename locally then rename back when deployed.  There are many ways of doing this that are beyond the scope of this article. Consider yourself warned! :)
 
 The easiest way to know how to configure this is to understand the file itself.  The is a proprietary configuration file that is read directly by the SDK.  This method limits potential conflicts with other types of configuration.  It has a specific structure organized by function.  To know what you need to fill out, lets examine the file itself.
 
@@ -66,4 +66,8 @@ The easiest way to know how to configure this is to understand the file itself. 
 </communityServerHosts>
 ```
 
+####The Host node
+The host node is the parent node and is required.  This node defines the minimum set of configuration.  You can have multiple hosts.  You only need multiple hosts if your application is communicating to multiple instances of Community Server or if for some reason you needed to apply different settings depending on scenarios as these are not configurable at runtime. If you do need more than one, simply add another  *host*  node under the first with the same structure and a new name. Most solutions only require one.
 
+- **name**: This uniquely identifies this host and is used when you are retrieving a host to interact with which is how most of the SDK functions are done. *(Required)*
+- **communityServerUrl**:The fully qualified url of your Community Server site. e.g. http://community.mysite.com/ *(Required)*
