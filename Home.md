@@ -9,5 +9,12 @@ Here are the main topics in the order you should familiarize yourself with them:
 5. Executing POST, PUT and DELETE Requests - Coming Soon!
 6. Executing BATCH Requests - Coming Soon!
 
+Additional Topics:
 
+1. Compiling the SDK - Coming Soon!
+2. Performance and Implementation Best Practices - Coming Soon!
+
+Advanced Topics:
+
+1. Custom Hosts - Coming Soon!
 
