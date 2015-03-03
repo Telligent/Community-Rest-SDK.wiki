@@ -29,6 +29,6 @@ Configuration consists of setting up the necessary pieces in your Community site
   - **Main Url**: This is your applications Url such as http://mysite.com
   - **CallbackUrl**: This is the fully qualified path to the oauth.ashx file installed in the project.  It should be in the root of your website.  e.g. http://mysite.com/oauth.ashx
   - **Client Type**: This should be set to 'Confidential' because you are storing the secret on the web server.
-  -**Allowed Authorization Grants
+  -**Allowed Authorization Grants: If you are going to not use your own user base, then you only need the *Authorization Code* grant.  If you plan on using your own users then you need both the *Authorization Code* and *Client Credentials* grant.  Select *Trusted Client* if you wish to suppress the community asking for permissions as part of the OAuth flow.  This is recommended if you are using your own user base or if the application being used is trustworthy.
 3. Click Save.
-4. On the list screen locate the client you added and click the client credentials button.  record the client Id and client secret for later.  You can also return to this screen at any time.
+4. On the list screen locate the client you added and click the client credentials button.  Record the client Id and client secret for later.  You can also return to this screen at any time.
