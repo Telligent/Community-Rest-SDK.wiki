@@ -11,3 +11,24 @@ _Or_ you can use the package manager console and execute the following command a
 Install-Package CommunityServerSDK
 ``
 
+You will notice 3 things happen after installation.  A reference is added to *Telligent.Rest.SDK* and 2 files are added to the root of your project:
+- *communityServer.SDK.config*: This is where all the configuration settings are placed
+- *oauth.ashx*: The handler used in the OAuth process to receive information from community.
+
+##Configuring the SDK
+Configuration consists of setting up the necessary pieces in your Community site, then configuring the SDK in the communityServer_SDK.config file in the root of your project.
+
+###Inside the Community Control Panel
+
+####Setting up the OAuth Client
+
+1. Navigate to /controlpanel/Settings/manageoauthclients.aspx in your Community site.  You will need to be logged in as someone in the administrators role.
+2. Click the Add Client Button and refer to the fields to determine what you should fill out:
+  - **Name**: The name of this client for easy reference later
+  - **Description**: This is optional but is informative
+  - **Main Url**: This is your applications Url such as http://mysite.com
+  - **CallbackUrl**: This is the fully qualified path to the oauth.ashx file installed in the project.  It should be in the root of your website.  e.g. http://mysite.com/oauth.ashx
+  - **Client Type**: This should be set to 'Confidential' because you are storing the secret on the web server.
+  -**Allowed Authorization Grants
+3. Click Save.
+4. On the list screen locate the client you added and click the client credentials button.  record the client Id and client secret for later.  You can also return to this screen at any time.
