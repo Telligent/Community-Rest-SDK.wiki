@@ -13,6 +13,7 @@ Additional Topics:
 
 1. Compiling the SDK - Coming Soon!
 2. Performance and Implementation Best Practices - Coming Soon!
+3. Getting Help and Reporting Issues - Coming Soon!
 
 Advanced Topics:
 
