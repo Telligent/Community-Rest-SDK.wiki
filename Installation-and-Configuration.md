@@ -1,0 +1,1 @@
+There are 2 steps to installing and configuring the SDK.  It is an SDK(Software Development Kit) so the initial install would be into your code base where you will utilize it in your development process.  After you have done the development you desire, it needs to be deployed to your site.
