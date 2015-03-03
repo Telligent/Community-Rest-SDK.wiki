@@ -19,6 +19,7 @@ Now to make REST requests, you must provide an authorization token to secure the
 
 The SDK can handle this for you when configured to use OAuth.  It will handle the redirects to Community to both gain authentication and to get an authorization token.  If you have your own user base, a simple implementation of a small interface will allow your application to provide the authenticated users information to community instead of providing the login form.  If the user doesn't exist in community its created automatically with very little code from you.  After all this the resulting token is automatically applied to all future REST requests and the refresh process is also handled.
 
+![The SDK Flow](https://github.com/Zimbra/Social-Rest-SDK/blob/master/documentation/assets/flow.png)
 
 ##The SDK and SSO
 Now if you are using your own security system, have enabled OAuth and have added the component to identify the logged on user, you can also setup Single Sign On.  How this works is behind the scenes the SDK will silently redirect users to the community when needed and the community log them in and write a cookie saying who is logged in.  This is called a Sync cookie.
