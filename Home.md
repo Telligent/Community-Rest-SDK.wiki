@@ -4,7 +4,7 @@ Here are the main topics in the order you should familiarize yourself with them:
 
 1. [Understanding the SDK](Understanding-the-SDK)
 2. [Installation and Configuration](Installation-and-Configuration)
-3. Understanding the Host - Coming Soon!
+3. [Understanding the Host](Understanding-The-Host)
 4. Executing GET Requests - Coming Soon!
 5. Executing POST, PUT and DELETE Requests - Coming Soon!
 6. Executing BATCH Requests - Coming Soon!
