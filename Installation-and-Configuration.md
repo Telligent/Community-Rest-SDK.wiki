@@ -71,3 +71,44 @@ The host node is the parent node and is required.  This node defines the minimum
 
 - **name**: This uniquely identifies this host and is used when you are retrieving a host to interact with which is how most of the SDK functions are done. *(Required)*
 - **communityServerUrl**:The fully qualified url of your Community Server site. e.g. http://community.mysite.com/ *(Required)*
+
+####host/oauth Node (Required)
+This node defines how the requests made to the REST API are authenticated.  It will also be the foundation for SSO and the user synchronization process.
+
+- **clientId**: The client Id generated when you created an OAuth client in the community previously. *(Required)*
+- **clientSecret**: The client secret generated from your OAuth client in the community previously. *(Required)*
+- **callbackUrl**: Application escaped url of the oauth.ashx file installed into your code base. Generally it is at the root so the default value is fine, however you can relocate it.  *(Required)*
+- **defaultLanguage**: Generally this is not used and could be removed in a future release.  REST requests generally return user generated content which is not translated by the community platform.
+- **anonymousUsername**: When a user is not authenticated this user's security context is used to represent an unauthenticated state.  This should be left as Anonymous to mirror the community.  At minimum this user should only belong to the  'Everyone' role in community to avoid security information disclosure issues. *(Required)*
+
+####host/oauth/localauthentication node (optional)
+This node is used when you want to use users in your system and not authenticate with community users.  You can omit this section or set enabled to false if you do not want to use it.
+
+>Note: Even though you are using your user base, a user must still exist in community matching the user's username and email address from your system in order to apply security. If the user does not exist in community, an attempt to create it will be made.
+
+- **enabled**: Turns this feature on or off.  Same as removing the node.
+- **membershipAdministrationUsername**: This is the user the SDK will use when it needs to create the user in community.  This user must be in a role that has manage membership and impersonate user permissions in community *(Required)*
+- **userResolver**: This is a class you must define that implements Telligent.Evolution.Extensibility.Rest.Version1.ILocalUserResolver.  This class is responsible for telling the SDK the information it needs to know about your local user which is at minimum a unique username and email address. It should be a fully qualified type name.  e.g. *'MyNamespace.MyClass, MyAssembly'*.  *(Required)*
+
+
+####host/oauth/localauthentication/sso node (optional)
+This node is optional, including it in an enabled state turns on Single Sign On.  Note that this node requires configuration of localAuthentication and using your own user base becasue SSO is telling community you logged in to a 3rd Party site and therefore should log them in to community, not vice versa.
+
+>IMPORTANT: Configuring the SDK to use SSO is not a complete SSO solution in the sense that Community Server only knows to generate a Sync cookie and accept requests to authenticate users.  You will need to customize widgets in Community Server to point links such as login and logout to your site.
+
+- **enabled**: Turns this feature on or off.  Same as removing the node.
+- **synchronizationCookieName**: The name of the cookie you specified when configuring User Synchronization in your community. *(Required)*
+
+##Deployment
+
+The last step in development is to deploy your work to your site.  Now there are many ways to deploy code and this guide makes no specific recommendation.  You can use anything from the Web deploy process, continuous integration or do it by hand...we won't judge.  Instead this will call out what must go to the application.
+
+>IMPORTANT: Remember when it was recommended to keep a copy of the communityServer_SDK.config per environment?  This is where that becomes important.  Remember that when you deploy you must deploy values appropriate to the destination environment.  Those may or may not be the same as the source environment.  Failing to do this will result in the SDK failing.  Also be sure that if the destination environment is a different install of community that you have repeated the community setup portions in this environment.  You have now been warned twice! :)
+
+The following must be deployed to yuor application/application server:
+1.  The *Telligent.Rest.SDK.dll file* to the /bin directory of the application
+2.  The *oauth.ashx* file to the application root **OR** to the path specified by the configuration
+3.  The *communityServer_SDK.config* file to the application root configured for the destination environment.
+4.  Any binary or supporting files required by your implementation...this is all you.
+
+
