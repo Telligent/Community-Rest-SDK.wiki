@@ -35,7 +35,7 @@ For Example, given this JSON Response:
 You would declare a dynamic variable that calls the API that returns that response:
 
 ```c#
-dyanamic response = Host.GetFromDynamic(...);
+dynamic response = Host.GetFromDynamic(...);
 ```
 
 Then interact with it like an object:
@@ -54,7 +54,7 @@ And arrays work the same way:
 You would declare a dynamic variable that calls the API that returns that response:
 
 ```c#
-dyanamic response = Host.GetFromDynamic(...);
+dynamic response = Host.GetFromDynamic(...);
 ```
 
 Then interact with it like an array:
