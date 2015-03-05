@@ -5,7 +5,7 @@ String responses work for any non file based response type, but the ending resul
 
 **Use When:** The response payload is plain text or raw HTML.
 
-**Avoid For:** Structured responses like JSON or XML and *ALWAYS* for binary/file data.
+**Avoid For:** Structured responses like JSON or XML and *ALWAYS* for binary/file data. 
 
 
 ###Stream Responses
@@ -19,7 +19,7 @@ Streams are just about as low level as you get in terms of responses.  In this s
 This response is **ONLY** for XML responses and takes the XML and returns a ``System.Xml.Linq.XElement`` object.  This allows you to save a step of loading the string data into this object to be worked with.
 
 
-**Use When:** The response payload is XML and you need/want to parse it yourself.
+**Use When:** The response payload is XML and you need/want to parse it yourself OR you are proxing your requests from the client side then you can just copy the stream to the response.
 
 **Avoid For:** Everything Else(it won't work after all).
 
