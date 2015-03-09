@@ -93,7 +93,7 @@ Path tokens are values defined in ``{token_name}`` in the url.  You can leave th
 var endpoint = "/users/{userId}.json";
 var parms = new NameValueCollection();
 parms.Add("userId", "1234");
-
+g
 RestGetOptions getOptions = new RestGetOptions();
 getOptions.PathParameters = parms;
 
@@ -124,3 +124,25 @@ getOptions.QueryStringParameters = options;
 
 var response =  Host.GetToDynamic(2, endpoint,true,getOptions);
 ```
+
+###DELETE Requests
+
+Delete requests are the same process as GET requests, but internally it will add the necessary header information to make it a delete request.  The other difference is purely in the API call.  All Delete requests will be
+
+``Host.DeleteTo\[Xml|Dynamic|Stream|String\]\(Async\)``
+
+###POST and PUT Requests
+
+The process for making POST and DELETE requests are identical to GET and DELETE with 1 added option.  POST/PUT requests require that parameters if any get written to the body of the request.  The SDK will do this for you by exposing an additional property called PostParameters on the options.  The concept of querystring and path parameters also applies, but querystring is not used as often.
+
+```c#
+var msg = "Hello World at " + DateTime.UtcNow.ToString();
+
+var endpoint = "/users/{username}/statuses.json";
+var options = new RestPostOptions();
+options.PathParameters.Add("username","admin");
+options.PostParameters.Add("MessageBody",msg);
+dynamic status = await Host.PostToDynamicAsync(2, endpoint, true, options);
+```
+
+For PUT its the same, except PutToDynamic(...).
