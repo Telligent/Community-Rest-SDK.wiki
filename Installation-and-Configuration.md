@@ -112,10 +112,11 @@ The last step in development is to deploy your work to your site.  Now, there ar
 >IMPORTANT: Remember when it was recommended to keep a copy of the communityServer_SDK.config per environment?  This is where that becomes important.  Remember that when you deploy you must deploy values appropriate to the destination environment.  Those may or may not be the same as the source environment.  Failing to do this will result in the SDK failing.  Also be sure that if the destination environment is a different install of Community that you have repeated the Community setup portions in this environment.  You have now been warned twice! :)
 
 The following must be deployed to your application/application server:
-1.  The *Telligent.Rest.SDK.dll file* to the /bin directory of the application.
-2.  The *oauth.ashx* file to the application root **OR** to the path specified by the configuration.
-3.  The *communityServer_SDK.config* file to the application root configured for the destination environment.
-4.  Any binary or supporting files required by your implementation...this is all you.
-5.  If you are using remote proxy create a generic http handler(.ashx) file that uses *Telligent.Evolution.Extensibility.Rest.Version1.UrlProxy* as its base class.  Record the url of this new file in the callbackUrl property of the remoteProxy node.
+
+1. The *Telligent.Rest.SDK.dll file* to the /bin directory of the application.
+2. The *oauth.ashx* file to the application root **OR** to the path specified by the configuration.
+3. The *communityServer_SDK.config* file to the application root configured for the destination environment.
+4. Any binary or supporting files required by your implementation...this is all you.
+5. If you are using remote proxy create a generic http handler(.ashx) file that uses *Telligent.Evolution.Extensibility.Rest.Version1.UrlProxy* as its base class.  Record the url of this new file in the callbackUrl property of the remoteProxy node.
 
 
