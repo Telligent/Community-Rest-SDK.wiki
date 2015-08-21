@@ -58,10 +58,10 @@ The easiest way to know how to configure this is to understand the file itself. 
            cookieName="evoUser"
            defaultLanguage="en-US"
            anonymousUsername="Anonymous">
-      <localAuthentication enabled ="false" membershipAdministrationUsername="admin" userResolver="">
-        <sso enabled="false" synchronizationCookieName="EvolutionSync" />
-      </localAuthentication>
+      <localAuthentication enabled ="false" membershipAdministrationUsername="admin" />
     </oauth>
+	<sso enabled="false" synchronizationCookieName="EvolutionSync" />
+	<remoteProxy enabled="false" callbackUrl="~/proxy.ashx" />
   </host>
 </communityServerHosts>
 ```
@@ -88,16 +88,22 @@ This node is used when you want to use users in your system and not authenticate
 
 - **enabled**: Turns this feature on or off.  Same as removing the node.
 - **membershipAdministrationUsername**: This is the user the SDK will use when it needs to create the user in Community.  This user must be in a role that has manage membership and impersonate user permissions in Community *(Required)*
-- **userResolver**: This is a class you must define that implements Telligent.Evolution.Extensibility.Rest.Version1.ILocalUserResolver.  This class is responsible for telling the SDK the information it needs to know about your local user, which is at minimum a unique username and email address. It should be a fully qualified type name.  e.g. *'MyNamespace.MyClass, MyAssembly'*.  *(Required)*
 
 
-####host/oauth/localauthentication/sso node (optional)
+
+####host/sso node (optional)
 This node is optional. Including it in an enabled state turns on Single Sign On.  Note that this node requires configuration of localAuthentication and using your own user base because SSO is telling Community you logged in to a 3rd Party site and therefore should log them in to Community, not vice versa.
 
 >IMPORTANT: Configuring the SDK to use SSO is not a complete SSO solution in the sense that Community Server only knows to generate a Sync cookie and accept requests to authenticate users.  You will need to customize widgets in Community Server to point links such as login and logout to your site.
 
 - **enabled**: Turns this feature on or off.  Same as removing the node.
 - **synchronizationCookieName**: The name of the cookie you specified when configuring User Synchronization in your community. *(Required)*
+
+####host/remoteProxy node (optional)
+When you use this all Urls returned in REST requests that are community based will be replaced with a call to an individual handler defined in the callbackUrl property.  You can choose to redirect specific urls to different locations by handling Host.GetRedirectUrl(...).  If you do not specify a delegate, the urls will directed to the intended url.
+
+- **enabled**: Turns this feature on or off.  Same as removing the node.
+- **callbackUrl**: A relative, application escaped url to an .ashx(HttpHandler) file that represents the built-in handler Telligent.Evolution.Extensibility.Rest.Version1.UrlProxy. *(Required)*
 
 ##Deployment
 
@@ -110,5 +116,6 @@ The following must be deployed to your application/application server:
 2.  The *oauth.ashx* file to the application root **OR** to the path specified by the configuration.
 3.  The *communityServer_SDK.config* file to the application root configured for the destination environment.
 4.  Any binary or supporting files required by your implementation...this is all you.
+5.  If you are using remote proxy create a generic http handler(.ashx) file that uses *Telligent.Evolution.Extensibility.Rest.Version1.UrlProxy* as its base class.  Record the url of this new file in the callbackUrl property of the remoteProxy node.
 
 
