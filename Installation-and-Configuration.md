@@ -12,11 +12,11 @@ Install-Package CommunityServerSDK
 ``
 
 You will notice that 3 things happen after installation:  A reference is added to *Telligent.Rest.SDK* and 2 files are added to the root of your project:
-- *communityServer.SDK.config*: This is where all the configuration settings are placed.
+- *communityServer_SDK.config*: This is where all the configuration settings are placed.
 - *oauth.ashx*: The handler used in the OAuth process to receive information from Community.
 
 ##Configuring the SDK
-Configuration consists of setting up the necessary pieces in your Community site, then configuring the SDK in the communityServer_SDK.config file in the root of your project.
+Configuration consists of setting up the necessary pieces in your Community site, then configuring the SDK in the *communityServer_SDK.config* file in the root of your project.
 
 ###Inside the Community Control Panel
 
@@ -32,6 +32,9 @@ Configuration consists of setting up the necessary pieces in your Community site
   - **Allowed Authorization Grants: If you are going to not use your own user base, then you only need the *Authorization Code* grant.  If you plan on using your own users, then you need both the *Authorization Code* and *Client Credentials* grant.  Select *Trusted Client* if you wish to suppress the community asking for permissions as part of the OAuth flow.  This is recommended if you are using your own user base or if the application being used is trustworthy.
 3. Click Save.
 4. On the list screen, locate the client you added and click the client credentials button.  Record the client Id and client secret for later.  You can also return to this screen at any time.
+
+##Alternate or Custom Hosts
+If you are using an alternate host such as the ClientCredentialsRestHost or a custom derived RestHost, then the rest of this document is not relevant as you will create the hosts like any other class in your code.  If do not plan on using the default host, you can delete the *communityserver_SDK.config* file.
 
 ####Preparing for Single Sign On
 If you do not intend to use SSO, or are using Community as the user base, then you can skip this section.
@@ -89,7 +92,17 @@ This node is used when you want to use users in your system and not authenticate
 - **enabled**: Turns this feature on or off.  Same as removing the node.
 - **membershipAdministrationUsername**: This is the user the SDK will use when it needs to create the user in Community.  This user must be in a role that has manage membership and impersonate user permissions in Community *(Required)*
 
+When using local authentication, configuration is not enough, you still need to provide a way for the SDK to know who is logged on and that information is known only to your application.   When your application starts(or where appropriate for your application) you need to provide a function definition on the host that allows you to tell the SDK who the current user is:
 
+```c#
+
+            Host.Get("default").ResolveLocalUser = (host, resolveArgs) =>
+            { 
+                return new LocalUser(userNameOfLocalUser,emailOfLocalUser);
+            };
+```
+
+Username and email address are always required and must be unique in your community.
 
 ####host/sso node (optional)
 This node is optional. Including it in an enabled state turns on Single Sign On.  Note that this node requires configuration of localAuthentication and using your own user base because SSO is telling Community you logged in to a 3rd Party site and therefore should log them in to Community, not vice versa.
