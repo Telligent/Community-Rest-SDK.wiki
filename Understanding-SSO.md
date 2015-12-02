@@ -11,7 +11,7 @@ SSO, or single-sign on is the process of setting up Telligent Community to recog
 
 ##How SSO Works
 
-First, the SDK manages SSO itself, meaning you should not be using ANY of the SSO modules that ship with Telligent Community.  To setup SSO refer to the [Installation and Configuration Guide](Installation-and-Confguration), specifically the sections on preparing for SSO and the Host SSO node.  This will help you configure the SDK for SSO.
+First, the SDK manages SSO itself, meaning you should not be using ANY of the SSO modules that ship with Telligent Community.  To setup SSO refer to the [Installation and Configuration Guide](Installation-and-Configuration), specifically the sections on preparing for SSO and the Host SSO node.  This will help you configure the SDK for SSO.
 
 SSO in the SDK uses a combination of URL redirects and cookies.  First, when SSO is enabled when you make a call using the SDK to a REST endpoint, behind the scenes the SDK contacts the community, validates the security context of the call and if it is valid, logs in the requesting user.  In turn the community writes a synchronization cookie identifying the last user it recognized.  This cookie is evaluated on subsequent request and altered if necessary.  What is important to note here is that **SSO will not be invoked until the first time you make a call using the SDK**.  Simply logging into your site is not enough.
 
