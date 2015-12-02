@@ -8,6 +8,8 @@ Here are the main topics in the order you should familiarize yourself with them:
 4. [Response Types](Response-Types)
 5. [Performing Requests](Performing-Requests)
 7. Executing BATCH Requests - Coming Soon!
+8. Utility and Ad-Hoc Requests - Coming Soon!
+9. [Understanding SSO](Understanding-SSO)
 
 Additional Topics:
 
