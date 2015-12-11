@@ -16,6 +16,9 @@ You will notice that 3 things happen after installation:  A reference is added t
 - *oauth.ashx*: The handler used in the OAuth process to receive information from Community.
 
 ##Configuring the SDK
+
+**If you are using the ClientCredentialsRestHost or a custom REST host, the configuration desribed here is not necessary.**
+
 Configuration consists of setting up the necessary pieces in your Community site, then configuring the SDK in the *communityServer_SDK.config* file in the root of your project.
 
 ###Inside the Community Control Panel
